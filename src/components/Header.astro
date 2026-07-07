@@ -12,8 +12,9 @@ const current = Astro.url.pathname;
 
 <header class="sticky top-0 z-40 bg-deep text-foam">
   <nav aria-label="Main" class="mx-auto flex max-w-6xl items-center gap-6 px-5 py-4 sm:px-8">
-    <a href="/" class="font-display text-xl font-bold uppercase tracking-tight whitespace-nowrap">
-      {SITE.name}
+    <a href="/" class="flex items-center gap-3 shrink-0" aria-label={SITE.name}>
+      <img src="/logo.jpg" alt="Clear View Exterior Cleaning logo" class="h-10 w-10 rounded-full object-cover" width="40" height="40" />
+      <span class="font-display text-xl font-bold uppercase tracking-tight whitespace-nowrap hidden sm:inline">{SITE.name}</span>
     </a>
     <ul class="hidden flex-1 items-center gap-6 text-sm font-medium md:flex">
       {
