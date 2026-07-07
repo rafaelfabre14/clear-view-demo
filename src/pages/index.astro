@@ -23,9 +23,9 @@ const steps = [
   description="Clear View Exterior Cleaning provides professional window cleaning, siding washing, roof washing, gutter cleaning, and driveway pressure washing in Wisconsin Rapids, WI. Call (715) 741-0297 for a free quote."
 >
   <!-- Hero -->
-  <section class="sky-shimmer relative overflow-hidden bg-deep text-foam">
-    <div class="relative mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-28">
-      <div class="relative z-10 max-w-xl">
+  <section class="sky-shimmer relative overflow-hidden bg-deep text-foam min-h-[520px] lg:min-h-[680px]">
+    <div class="relative z-20 mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-28">
+      <div class="relative max-w-xl">
         <p class="font-mono text-xs font-semibold uppercase tracking-[0.24em] text-sky">
           Exterior cleaning &middot; Wisconsin Rapids, WI
         </p>
@@ -75,9 +75,11 @@ const steps = [
       </div>
     </div>
 
-    <div class="relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-[46%]">
+    <div class="absolute inset-0 lg:inset-y-0 lg:right-0 lg:left-auto lg:w-[46%]">
       <div class="hero-seam absolute inset-0 z-10" aria-hidden="true"></div>
-      <div class="hero-clip h-64 w-full sm:h-80 lg:h-full">
+      <!-- Dark overlay on mobile so text stays readable over the image -->
+      <div class="absolute inset-0 z-10 bg-deep/70 lg:hidden" aria-hidden="true"></div>
+      <div class="hero-clip h-full w-full">
         <img
           src="/hero-cleaning.jpg"
           alt="Clear View Exterior Cleaning — professional window and exterior cleaning in Wisconsin Rapids"
