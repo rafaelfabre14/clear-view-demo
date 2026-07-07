@@ -1,0 +1,139 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import StampBadge from "../components/StampBadge.astro";
+import { SITE } from "../config/site";
+
+const steps = [
+  { label: "Call for a quote", detail: "Tell us what's going on and we'll give you a price over the phone — no obligation." },
+  { label: "We come to you", detail: "Cohen shows up with the right equipment for your specific job, on your schedule." },
+  { label: "Done right", detail: "We do it properly and leave your property cleaner than we found it." },
+];
+
+const services = [
+  {
+    name: "Window Cleaning",
+    badge: "inside & out",
+    detail:
+      "Streak-free cleaning for residential and commercial windows — from ground-floor panes to second-story glass. We use professional squeegees and solutions that don't leave residue.",
+  },
+  {
+    name: "Siding Washing",
+    badge: "residential & commercial",
+    detail:
+      "Soft-wash or pressure washing for vinyl, wood, brick, and stucco siding. Removes dirt, mold, algae, and staining without damaging the surface.",
+  },
+  {
+    name: "Roof Washing",
+    badge: "soft wash",
+    detail:
+      "Low-pressure soft washing removes black streaks, moss, and algae from asphalt shingles and metal roofs. Extends roof life and restores curb appeal.",
+  },
+  {
+    name: "Gutter Cleaning",
+    badge: "flush & clear",
+    detail:
+      "We clear gutters of debris and flush the downspouts to make sure water drains properly. Prevents overflow damage and foundation issues.",
+  },
+  {
+    name: "Driveway & Concrete Washing",
+    badge: "pressure wash",
+    detail:
+      "High-pressure cleaning for driveways, patios, sidewalks, and concrete surfaces. Removes oil stains, dirt, and years of buildup.",
+  },
+  {
+    name: "Commercial Exterior Cleaning",
+    badge: "storefronts & buildings",
+    detail:
+      "Storefronts, warehouses, and commercial buildings — we keep your property looking professional for clients and customers.",
+  },
+];
+---
+
+<BaseLayout
+  title="Services"
+  description="Window cleaning, siding washing, roof washing, gutter cleaning, and driveway pressure washing in Wisconsin Rapids, WI. Free quotes — call (715) 741-0297."
+>
+  <section class="sky-shimmer bg-deep py-16 text-foam sm:py-20">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <p class="font-mono text-xs font-semibold uppercase tracking-[0.24em] text-sky">Full service list</p>
+      <h1 class="mt-3 font-display text-5xl font-bold uppercase leading-none sm:text-6xl">
+        Everything we clean.
+      </h1>
+      <p class="mt-5 max-w-2xl text-foam/70">
+        Residential and commercial exterior cleaning across Wisconsin Rapids and surrounding areas.
+        Call for a free quote on any service.
+      </p>
+    </div>
+  </section>
+
+  <div class="seam-deep-to-cloud" aria-hidden="true"></div>
+
+  <section class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+    <div class="grid gap-6 md:grid-cols-2">
+      {
+        services.map((s) => (
+          <article class="service-card bg-foam p-7 shadow-sm">
+            <div class="flex items-baseline justify-between gap-4">
+              <h2 class="font-display text-2xl font-bold uppercase tracking-wide">{s.name}</h2>
+              <span class="shrink-0 font-mono text-xs text-sky uppercase">{s.badge}</span>
+            </div>
+            <p class="mt-3 leading-relaxed text-mist">{s.detail}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="mt-20 grid gap-10 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-16">
+      <StampBadge
+        ring="WISCONSIN RAPIDS · FREE QUOTE ·"
+        center="715"
+        class="mx-auto h-36 w-36 shrink-0 text-sky lg:mx-0"
+      />
+      <div>
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.24em] text-mist">Not sure what you need?</p>
+        <h2 class="mt-2 font-display text-3xl font-bold uppercase leading-none sm:text-4xl">
+          Describe the problem. We'll tell you what it'll take.
+        </h2>
+        <p class="mt-4 max-w-xl leading-relaxed text-mist">
+          Most jobs combine a few services — windows plus siding, or gutters and a driveway. One call
+          gets you a clear price on the whole thing.
+        </p>
+        <ol class="mt-8 grid gap-6 sm:grid-cols-3">
+          {
+            steps.map((step, i) => (
+              <li class="service-card bg-foam p-5 shadow-sm">
+                <span class="font-mono text-xs font-bold text-sky">{`0${i + 1}`}</span>
+                <h3 class="mt-2 font-display text-lg font-bold uppercase">{step.label}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-mist">{step.detail}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <div class="seam-cloud-to-deep" aria-hidden="true"></div>
+
+  <section class="sky-shimmer bg-deep py-16 text-foam sm:py-20">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="quote-edge quote-edge-bottom border-sky/40 flex flex-col items-start gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.24em] text-sky">Next step</p>
+          <h2 class="mt-2 font-display text-3xl font-bold uppercase leading-none sm:text-4xl">
+            Get your free quote now.
+          </h2>
+        </div>
+        <a
+          href={SITE.calBookingUrl}
+          data-booking-cta
+          target="_blank"
+          rel="noopener"
+          class="whitespace-nowrap bg-fresh px-7 py-4 font-display text-xl font-bold uppercase tracking-wide text-foam transition-colors hover:bg-fresh-deep"
+        >
+          Get a Free Quote
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

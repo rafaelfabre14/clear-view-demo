@@ -1,0 +1,72 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import StampBadge from "../components/StampBadge.astro";
+import { SITE } from "../config/site";
+---
+
+<BaseLayout
+  title="Contact"
+  description="Call or email Clear View Exterior Cleaning for a free quote on window cleaning, siding washing, roof washing, and more in Wisconsin Rapids, WI."
+>
+  <section class="sky-shimmer bg-deep py-16 text-foam sm:py-20">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <p class="font-mono text-xs font-semibold uppercase tracking-[0.24em] text-sky">Get in touch</p>
+      <h1 class="mt-3 font-display text-5xl font-bold uppercase leading-none sm:text-6xl">
+        Let's get your property looking clean.
+      </h1>
+      <p class="mt-5 max-w-2xl text-foam/70">
+        Call or email for a free quote. No commitments — just a straight answer and a fair price.
+      </p>
+    </div>
+  </section>
+
+  <div class="seam-deep-to-cloud" aria-hidden="true"></div>
+
+  <section class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+    <div class="grid gap-10 md:grid-cols-2">
+      <div class="service-card bg-foam p-8 shadow-sm">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky">Contact</p>
+        <h2 class="mt-4 font-display text-3xl font-bold uppercase">{SITE.owner}</h2>
+        <p class="mt-1 text-sm text-mist">{SITE.legalName} &nbsp;&middot;&nbsp; Wisconsin Rapids, WI</p>
+
+        <address class="mt-6 flex flex-col gap-3 not-italic">
+          <a href={SITE.phoneHref} class="font-mono text-xl font-semibold text-ink hover:text-sky">
+            {SITE.phoneDisplay}
+          </a>
+          <a href={`mailto:${SITE.email}`} class="font-mono text-sm text-mist hover:text-sky">
+            {SITE.email}
+          </a>
+          <p class="text-sm text-mist">Available 7 days a week</p>
+        </address>
+
+        <a
+          href={SITE.calBookingUrl}
+          data-booking-cta
+          target="_blank"
+          rel="noopener"
+          class="mt-8 inline-block bg-fresh px-6 py-3 font-display font-bold uppercase tracking-wide text-foam transition-colors hover:bg-fresh-deep"
+        >
+          Get a Free Quote
+        </a>
+      </div>
+
+      <div class="flex flex-col items-start gap-8">
+        <StampBadge ring="WISCONSIN RAPIDS · WI ·" center="715" class="h-32 w-32 shrink-0 text-deep" />
+        <div>
+          <h3 class="font-display text-2xl font-bold uppercase">What to have ready</h3>
+          <ul class="mt-3 flex flex-col gap-2 text-sm text-mist">
+            <li class="flex gap-2"><span class="text-sky font-bold">&mdash;</span> What surfaces you need cleaned (windows, siding, roof, gutters, driveway)</li>
+            <li class="flex gap-2"><span class="text-sky font-bold">&mdash;</span> Whether it's residential or commercial</li>
+            <li class="flex gap-2"><span class="text-sky font-bold">&mdash;</span> Your address and best time to schedule</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-display text-xl font-bold uppercase">Service Area</h3>
+          <p class="mt-2 text-sm text-mist">
+            Wisconsin Rapids and surrounding Central Wisconsin communities. Not sure if we cover your area? Give us a call and we'll let you know.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

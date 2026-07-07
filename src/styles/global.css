@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/* Clear View Exterior Cleaning — "Wisconsin sky & clean glass" design system. */
+@theme {
+  --color-sky:         #1471A8; /* Wisconsin sky blue — primary brand color */
+  --color-sky-deep:    #0D568A; /* Pressed sky, hover states */
+  --color-deep:        #0A2638; /* Deep water navy — header, footer, dark panels */
+  --color-cloud:       #F2F7FA; /* Cloud-white — page background */
+  --color-ink:         #0D1E2B; /* Near-black body text */
+  --color-mist:        #5B7A8E; /* Secondary text on light backgrounds */
+  --color-fresh:       #16A97A; /* Fresh-clean green — CTA only, always loudest */
+  --color-fresh-deep:  #118A63; /* Fresh hover state */
+  --color-foam:        #FFFFFF;
+
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+  --font-body:    "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+img { max-width: 100%; height: auto; }
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-cloud);
+  color: var(--color-ink);
+}
+
+/* ---- Signature: the water streak -----------------------------------------
+   A 2° hard diagonal seam with a Sky Blue highlight, used at every dark/light
+   section boundary — evoking a squeegee stroke leaving a clean edge behind. */
+
+.seam-cloud-to-deep {
+  height: clamp(3.5rem, 6vw, 5.5rem);
+  background: linear-gradient(
+    178deg,
+    var(--color-cloud) 0 calc(50% - 2px),
+    var(--color-sky) calc(50% - 2px) calc(50% + 2px),
+    var(--color-deep) calc(50% + 2px) 100%
+  );
+}
+
+.seam-deep-to-cloud {
+  height: clamp(3.5rem, 6vw, 5.5rem);
+  background: linear-gradient(
+    178deg,
+    var(--color-deep) 0 calc(50% - 2px),
+    var(--color-sky) calc(50% - 2px) calc(50% + 2px),
+    var(--color-cloud) calc(50% + 2px) 100%
+  );
+}
+
+/* Subtle sky-stripe shimmer on dark panels only — like light on wet glass. */
+.sky-shimmer {
+  background-image: repeating-linear-gradient(
+    102deg,
+    transparent 0 46px,
+    rgba(255, 255, 255, 0.025) 46px 92px
+  );
+}
+
+/* Hero split: photo clipped along the water-streak seam. */
+.hero-clip {
+  border-top: 3px solid var(--color-sky);
+}
+
+.hero-seam {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .hero-clip {
+    border-top: 0;
+    clip-path: polygon(16% 0, 100% 0, 100% 100%, 2% 100%);
+  }
+  .hero-seam {
+    display: block;
+    background: var(--color-sky);
+    clip-path: polygon(
+      calc(16% - 10px) 0,
+      16% 0,
+      2% 100%,
+      calc(2% - 10px) 100%
+    );
+  }
+}
+
+/* Dashed quote-slip edge — reserved for CTA bookends only. */
+.quote-edge {
+  border-top: 3px dashed color-mix(in srgb, currentColor 30%, transparent);
+}
+.quote-edge-bottom {
+  border-bottom: 3px dashed color-mix(in srgb, currentColor 30%, transparent);
+}
+
+/* Service card — strong top rule. */
+.service-card {
+  border-top: 3px solid var(--color-sky);
+}

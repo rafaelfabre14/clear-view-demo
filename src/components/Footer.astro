@@ -1,0 +1,30 @@
+---
+import { SITE } from "../config/site";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-deep text-foam">
+  <div class="mx-auto max-w-6xl px-5 py-12 sm:px-8">
+    <div class="grid gap-8 md:grid-cols-3">
+      <div>
+        <p class="font-display text-lg font-bold uppercase">{SITE.name}</p>
+        <p class="mt-2 text-sm text-foam/60">{SITE.tagline}</p>
+      </div>
+      <address class="flex flex-col gap-1 text-sm not-italic font-mono">
+        <a href={SITE.phoneHref} class="hover:text-sky">{SITE.phoneDisplay}</a>
+        <a href={`mailto:${SITE.email}`} class="hover:text-sky">{SITE.email}</a>
+        <p class="text-foam/50 text-xs mt-1">Wisconsin Rapids, WI</p>
+      </address>
+      <nav aria-label="Footer" class="flex flex-col gap-1 text-sm">
+        <a href="/" class="hover:text-sky">Home</a>
+        <a href="/services" class="hover:text-sky">Services</a>
+        <a href="/contact" class="hover:text-sky">Contact</a>
+      </nav>
+    </div>
+    <div class="mt-10 flex flex-col gap-1 border-t border-foam/20 pt-6 text-xs text-foam/40">
+      <p>&copy; {year} {SITE.legalName}. All rights reserved.</p>
+      <p>Powered by Matic</p>
+    </div>
+  </div>
+</footer>
